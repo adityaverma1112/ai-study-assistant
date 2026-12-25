@@ -12,6 +12,27 @@ st.set_page_config(page_title="AI Study Assistant", page_icon="📚")
 st.title("📚 AI Study Assistant")
 st.write("Upload a PDF, ask questions, and generate a quiz from it.")
 
+st.markdown(
+    """
+    <style>
+    .stApp { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%); }
+    h1 { background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+         -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+         font-size: 2.6rem !important; }
+    .stButton > button { background: linear-gradient(90deg, #6366f1, #ec4899);
+        color: white; border: none; border-radius: 12px; padding: 0.6rem 1.4rem;
+        font-weight: 600; transition: transform .15s ease; }
+    .stButton > button:hover { transform: scale(1.04); color: white; }
+    section[data-testid="stSidebar"] { background: rgba(15, 23, 42, 0.85); }
+    div[data-testid="stFileUploader"] { background: rgba(255,255,255,0.06);
+        border: 1px dashed rgba(167,139,250,0.6); border-radius: 16px; padding: 8px; }
+    .stTextInput input { border-radius: 12px; }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+
 api_key = os.getenv("GEMINI_API_KEY") or st.sidebar.text_input(
     "Gemini API Key", type="password"
 )
