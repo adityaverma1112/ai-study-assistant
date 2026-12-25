@@ -20,7 +20,7 @@ if not api_key:
     st.stop()
 
 def ask_gemini(prompt):
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent"
     response = requests.post(
         url,
         headers={"x-goog-api-key": api_key, "Content-Type": "application/json"},
