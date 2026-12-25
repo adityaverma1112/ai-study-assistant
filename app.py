@@ -1,3 +1,4 @@
+import base64
 import os
 import re
 
@@ -37,6 +38,23 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+# Pixel-art background image (falls back to plain blue if missing)
+_bg_css = ""
+try:
+    with open(os.path.join(os.path.dirname(__file__), "background.jpg"), "rb") as _f:
+        _b64 = base64.b64encode(_f.read()).decode()
+    _bg_css = f"""
+    .stApp, [data-testid='stAppViewContainer'] {{
+        background: linear-gradient(rgba(10,18,36,0.72), rgba(10,18,36,0.85)),
+                    url("data:image/jpeg;base64,{_b64}") center / cover fixed no-repeat !important;
+    }}
+    """
+except Exception:
+    pass
+if _bg_css:
+    st.markdown(f"<style>{_bg_css}</style>", unsafe_allow_html=True)
 
 
 api_key = os.getenv("GEMINI_API_KEY") or st.sidebar.text_input(
