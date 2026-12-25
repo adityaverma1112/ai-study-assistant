@@ -16,10 +16,10 @@ st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
-    .stApp { background: linear-gradient(180deg, #1b2a4a 0%, #16233f 55%, #101a30 100%);
+    .stApp, [data-testid='stAppViewContainer'] { background: linear-gradient(180deg, #1b2a4a 0%, #16233f 55%, #101a30 100%);
              font-family: 'VT323', monospace; }
     .stApp, .stApp p, .stApp label, .stApp li { font-size: 1.25rem; color: #cfe3ff; }
-    h1 { font-family: 'Press Start 2P', monospace !important; font-size: 1.6rem !important;
+    h1, h1 span { font-family: 'Press Start 2P', monospace !important; font-size: 1.6rem !important;
          color: #7dd3fc !important; text-shadow: 4px 4px 0 #0b1220; line-height: 1.6 !important; }
     .stButton > button { background: #22365e; color: #a5f3fc; border: 3px solid #7dd3fc;
         border-radius: 0; box-shadow: 5px 5px 0 #0b1220; font-family: 'VT323', monospace;
@@ -32,6 +32,7 @@ st.markdown(
     .stTextInput input { background: #0f1c33; color: #cfe3ff; border: 3px solid #3b5b8c;
         border-radius: 0; font-family: 'VT323', monospace; font-size: 1.25rem; }
     div[data-testid="stAlert"] { border-radius: 0; border: 3px solid #3b5b8c; }
+    [data-testid='stHeader'] { background: transparent; }
     </style>
     """,
     unsafe_allow_html=True,
